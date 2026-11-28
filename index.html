@@ -52,9 +52,17 @@
     <div class="error" id="error"></div>
   </main>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-    import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
 
     const stage = document.querySelector('#stage');
@@ -170,7 +178,7 @@
     }, { passive:true });
 
     const gltfLoader = new GLTFLoader();
-    gltfLoader.load('./imkryptos.glb', (gltf) => {
+    gltfLoader.load('https://raw.githubusercontent.com/PeppermintGrave/animation/main/imkryptos.glb', (gltf) => {
       avatar = gltf.scene;
       avatar.updateMatrixWorld(true);
 
